@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="360" viewBox="0 0 820 360">
+<rect width="820" height="360" fill="#121110"/>
+<text x="70" y="42" fill="#f3eee6" font-family="Georgia, serif" font-size="24">Evolucao do repositorio de demonstracao</text>
+<text x="70" y="66" fill="#a8a094" font-family="monospace" font-size="13">26 commits - 4 autores - 39 arquivos - pontos verde-agua: milestones</text>
+<circle cx="70.0" cy="70" r="5" fill="#40a896"><title>inicio: esqueleto do servico de pedidos</title></circle>
+<circle cx="124.4" cy="70" r="5" fill="#40a896"><title>rotas HTTP iniciais</title></circle>
+<circle cx="151.6" cy="70" r="5" fill="#40a896"><title>interface web: pagina inicial</title></circle>
+<circle cx="206.0" cy="70" r="5" fill="#40a896"><title>pagamentos: integracao inicial</title></circle>
+<circle cx="260.4" cy="70" r="5" fill="#40a896"><title>carrinho na interface</title></circle>
+<circle cx="314.8" cy="70" r="5" fill="#40a896"><title>refatoracao: pacote app/ substitui src/ solto</title></circle>
+<circle cx="342.0" cy="70" r="5" fill="#40a896"><title>api v2 de pedidos</title></circle>
+<circle cx="396.4" cy="70" r="5" fill="#40a896"><title>remove worker antigo, fila vira servico</title></circle>
+<circle cx="423.6" cy="70" r="5" fill="#40a896"><title>observabilidade: logs e metricas</title></circle>
+<circle cx="505.2" cy="70" r="5" fill="#40a896"><title>migra pagamentos para modulo proprio</title></circle>
+<circle cx="614.0" cy="70" r="5" fill="#40a896"><title>cache de catalogo</title></circle>
+<circle cx="641.2" cy="70" r="5" fill="#40a896"><title>grande reorganizaçao: dominio separado da infra</title></circle>
+<circle cx="750.0" cy="70" r="5" fill="#40a896"><title>versao 1.0</title></circle>
+<line x1="70" y1="290" x2="750" y2="290" stroke="#3a3632" stroke-width="2"/>
+<rect x="70.0" y="60.0" width="90.0" height="230.0" fill="#e8641c"/><text x="120.0" y="315" fill="#a8a094" font-family="monospace" font-size="12" text-anchor="middle">01</text>
+<rect x="170.0" y="175.0" width="90.0" height="115.0" fill="#e8641c"/><text x="220.0" y="315" fill="#a8a094" font-family="monospace" font-size="12" text-anchor="middle">02</text>
+<rect x="270.0" y="203.8" width="90.0" height="86.2" fill="#e8641c"/><text x="320.0" y="315" fill="#a8a094" font-family="monospace" font-size="12" text-anchor="middle">03</text>
+<rect x="370.0" y="175.0" width="90.0" height="115.0" fill="#e8641c"/><text x="420.0" y="315" fill="#a8a094" font-family="monospace" font-size="12" text-anchor="middle">04</text>
+<rect x="470.0" y="203.8" width="90.0" height="86.2" fill="#e8641c"/><text x="520.0" y="315" fill="#a8a094" font-family="monospace" font-size="12" text-anchor="middle">05</text>
+<rect x="570.0" y="203.8" width="90.0" height="86.2" fill="#e8641c"/><text x="620.0" y="315" fill="#a8a094" font-family="monospace" font-size="12" text-anchor="middle">06</text>
+<rect x="670.0" y="261.2" width="90.0" height="28.8" fill="#e8641c"/><text x="720.0" y="315" fill="#a8a094" font-family="monospace" font-size="12" text-anchor="middle">07</text>
+</svg>
