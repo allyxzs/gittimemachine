@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GitTimeMachine — Observatório de Histórias de Código</title>
+<meta name="description" content="Replay cinematográfico da evolução de repositórios Git.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div class="shell">
+  <aside class="rail" aria-label="Navegação principal">
+    <button class="brand" data-nav="home" aria-label="GitTimeMachine, página inicial">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="brand-text"><strong>Git<em>Time</em>Machine</strong><small>OBSERVATÓRIO DE CÓDIGO</small></span>
+    </button>
+    <div class="rail-rule" aria-hidden="true"><span>EST. NO PRIMEIRO COMMIT</span></div>
+    <nav id="mainNav">
+      <button data-nav="home" class="nav-item is-active"><span class="nav-no">01</span>Início</button>
+      <button data-nav="connect" class="nav-item"><span class="nav-no">02</span>Conectar</button>
+      <button data-nav="overview" class="nav-item"><span class="nav-no">03</span>Visão geral</button>
+      <button data-nav="replay" class="nav-item"><span class="nav-no">04</span>Replay cinematográfico</button>
+      <button data-nav="architecture" class="nav-item"><span class="nav-no">05</span>Arquitetura</button>
+      <button data-nav="developers" class="nav-item"><span class="nav-no">06</span>Desenvolvedores</button>
+      <button data-nav="milestones" class="nav-item"><span class="nav-no">07</span>Marcos</button>
+      <button data-nav="export" class="nav-item"><span class="nav-no">08</span>Estúdio de exportação</button>
+      <button data-nav="readme" class="nav-item"><span class="nav-no">09</span>Gerador de README</button>
+      <button data-nav="settings" class="nav-item"><span class="nav-no">10</span>Configurações</button>
+    </nav>
+    <div class="rail-foot">
+      <label for="projectSelect">Projeto em observação</label>
+      <select id="projectSelect"><option value="">Nenhum projeto</option></select>
+      <p id="healthLine" class="health"><span class="dot dot-wait"></span>Verificando o instrumento…</p>
+      <p class="rail-note">Cada commit é uma estrela.<br>O histórico, a constelação.</p>
+    </div>
+  </aside>
+
+  <main id="main" class="main" tabindex="-1">
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+    <!-- ============ HOME ============ -->
+    <section class="page is-active" id="page-home" aria-labelledby="homeTitle">
+      <header class="hero">
+        <p class="kicker">Instrumento nº 01 · Arqueologia de software</p>
+        <h1 id="homeTitle">Veja um repositório<br><em>nascer, crescer</em><br>e se transformar.</h1>
+        <p class="lede">O GitTimeMachine projeta o histórico de um projeto como um filme: arquivos surgem como nós de luz, diretórios viram constelações e cada commit deixa um rastro mensurável.</p>
+        <form id="quickConnectForm" class="quick-connect">
+          <label for="quickUrl">URL do repositório Git</label>
+          <div class="quick-row">
+            <input id="quickUrl" type="url" inputmode="url" placeholder="https://github.com/organizacao/projeto.git" autocomplete="off">
+            <button class="btn btn-solar" type="submit">Connect Repository</button>
+          </div>
+          <div class="quick-actions">
+            <button class="btn btn-ghost" type="button" id="demoBtn">▶&nbsp; Assistir à demonstração</button>
+            <button class="btn btn-text" type="button" data-nav="connect">Opções avançadas de importação →</button>
+          </div>
+        </form>
+      </header>
+
+      <figure class="preview-frame">
+        <canvas id="previewCanvas" width="1280" height="560" aria-label="Prévia animada sintética de um replay de repositório"></canvas>
+        <figcaption><span class="fig-no">FIG. 01</span> Prévia cinematográfica com <strong>dados sintéticos de demonstração</strong> — conecte um repositório para ver o seu histórico real. <span id="previewCaption" class="fig-live"></span></figcaption>
+      </figure>
+
+      <div id="homeStats" class="stat-strip" aria-label="Estatísticas gerais"></div>
+
+      <div class="columns">
+        <section aria-labelledby="recentTitle">
+          <div class="section-head"><h2 id="recentTitle">Projetos recentes</h2><button class="btn btn-text" id="refreshProjectsBtn" type="button">Atualizar ↻</button></div>
+          <div id="recentProjects" class="project-list"><p class="empty">Carregando projetos…</p></div>
+        </section>
+        <section aria-labelledby="galleryTitle">
+          <div class="section-head"><h2 id="galleryTitle">Galeria de exportações</h2><button class="btn btn-text" type="button" data-nav="export">Exportar novo filme →</button></div>
+          <div id="exportsGallery" class="exports-gallery"><p class="empty">Carregando exportações…</p></div>
+        </section>
+      </div>
+
+      <section class="method" aria-labelledby="methodTitle">
+        <h2 id="methodTitle">O método, em três atos</h2>
+        <ol class="acts">
+          <li><span>Ato I</span><h3>Escavar</h3><p>Clonamos o histórico e lemos cada commit: autores, arquivos, linhas, merges e o ritmo do trabalho ao longo dos anos.</p></li>
+          <li><span>Ato II</span><h3>Projetar</h3><p>O estado do código é reconstruído commit a commit e desenhado como um mapa vivo, com trilha sonora procedural.</p></li>
+          <li><span>Ato III</span><h3>Publicar</h3><p>Exporte o filme em MP4, WebM ou GIF — ou gere um README que conta a história do projeto com os marcos detectados.</p></li>
+        </ol>
+      </section>
+    </section>
+
+    <!-- ============ CONNECT ============ -->
+    <section class="page" id="page-connect" aria-labelledby="connectTitle">
+      <header class="page-head"><p class="kicker">02 · Aquisição</p><h1 id="connectTitle">Conectar um repositório</h1>
+      <p class="lede">Aponte o instrumento para uma URL pública ou privada, ou entregue um arquivo <code>.bundle</code> gerado com <code>git bundle create</code>.</p></header>
+
+      <div class="columns columns-wide">
+        <form id="importForm" class="panel" aria-labelledby="importTitle">
+          <h2 id="importTitle">Por URL</h2>
+          <label for="importUrl">URL do repositório *</label>
+          <input id="importUrl" type="url" required placeholder="https://github.com/organizacao/projeto.git">
+          <div class="field-row">
+            <div><label for="importBranch">Branch</label><input id="importBranch" type="text" placeholder="(padrão do repositório)"></div>
+            <div><label for="importLimit">Limite de commits</label><input id="importLimit" type="number" min="1" step="1" placeholder="sem limite"></div>
+          </div>
+          <div class="field-row">
+            <div><label for="importSince">Desde</label><input id="importSince" type="date"></div>
+            <div><label for="importUntil">Até</label><input id="importUntil" type="date"></div>
+          </div>
+          <label for="importToken">Token de acesso <span class="hint">(repositórios privados; nunca exibido)</span></label>
+          <input id="importToken" type="password" autocomplete="off" placeholder="••••••••••••">
+          <button class="btn btn-solar btn-block" type="submit">Connect Repository</button>
+          <button class="btn btn-ghost btn-block" type="button" id="demoBtn2">Usar projeto de demonstração</button>
+        </form>
+
+        <form id="bundleForm" class="panel" aria-labelledby="bundleTitle">
+          <h2 id="bundleTitle">Por arquivo .bundle</h2>
+          <p class="hint-block">Ideal para código que não pode sair da sua rede. O arquivo é lido no navegador e enviado ao servidor local.</p>
+          <label for="bundleFile">Arquivo .bundle *</label>
+          <input id="bundleFile" type="file" accept=".bundle">
+          <label for="bundleName">Nome do projeto</label>
+          <input id="bundleName" type="text" placeholder="(nome do arquivo)">
+          <div class="field-row">
+            <div><label for="bundleBranch">Branch</label><input id="bundleBranch" type="text" placeholder="(padrão)"></div>
+            <div><label for="bundleLimit">Limite de commits</label><input id="bundleLimit" type="number" min="1" step="1" placeholder="sem limite"></div>
+          </div>
+          <button class="btn btn-solar btn-block" type="submit">Importar bundle</button>
+          <div class="note-box"><strong>Como gerar um bundle</strong><code>git bundle create projeto.bundle --all</code></div>
+        </form>
+      </div>
+
+      <div id="jobPanel" class="job-panel" hidden aria-live="polite">
+        <div class="job-head"><h2 id="jobTitle">Importando…</h2><span id="jobPercent" class="job-percent">0%</span></div>
+        <div class="progress" role="progressbar" aria-label="Progresso da tarefa" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="jobProgress"><i id="jobBar"></i></div>
+        <p id="jobMessage" class="job-message">Preparando o instrumento…</p>
+        <p id="jobError" class="error-text" hidden></p>
+      </div>
+    </section>
+
+    <!-- ============ OVERVIEW ============ -->
+    <section class="page" id="page-overview" aria-labelledby="overviewTitle">
+      <header class="page-head"><p class="kicker">03 · Leitura do terreno</p><h1 id="overviewTitle">Visão geral</h1><p class="lede" id="overviewSub">Selecione um projeto para ler o seu terreno.</p></header>
+      <div id="overviewBody"><p class="empty">Nenhum projeto selecionado. <button class="btn btn-text" data-nav="connect" type="button">Conectar um repositório →</button></p></div>
+    </section>
+
+    <!-- ============ REPLAY ============ -->
+    <section class="page page-replay" id="page-replay" aria-labelledby="replayTitle">
+      <header class="page-head page-head-tight"><p class="kicker">04 · A projeção</p><h1 id="replayTitle">Replay cinematográfico</h1></header>
+      <div id="replayEmpty" class="empty" hidden>Nenhum projeto selecionado. <button class="btn btn-text" data-nav="connect" type="button">Conectar um repositório →</button></div>
+      <div id="replayStage">
+        <div class="stage-frame">
+          <canvas id="replayCanvas" width="1280" height="720" aria-label="Mapa animado dos arquivos do repositório ao longo do tempo"></canvas>
+          <div class="stage-hud stage-hud-tl"><span id="hudProject">—</span><small id="hudDate">—</small></div>
+          <div class="stage-hud stage-hud-tr"><span id="hudCounter">0 / 0</span><small id="hudFiles">0 arquivos</small></div>
+          <div class="stage-legend" aria-hidden="true">
+            <span><i class="lg lg-birth"></i>nascimento</span><span><i class="lg lg-mod"></i>modificação</span><span><i class="lg lg-del"></i>remoção</span>
+          </div>
+        </div>
+
+        <div class="transport" role="group" aria-label="Controles do replay">
+          <button class="tbtn" id="btnRestart" type="button" title="Reiniciar" aria-label="Reiniciar">⏮</button>
+          <button class="tbtn" id="btnPrev" type="button" title="Commit anterior" aria-label="Commit anterior">◀</button>
+          <button class="tbtn tbtn-play" id="btnPlay" type="button" title="Reproduzir / pausar (espaço)" aria-label="Reproduzir ou pausar">▶</button>
+          <button class="tbtn" id="btnNext" type="button" title="Próximo commit" aria-label="Próximo commit">▶|</button>
+          <label class="transport-field" for="speedSelect">Velocidade
+            <select id="speedSelect"><option value="0.25">0,25×</option><option value="0.5">0,5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option><option value="8">8×</option></select>
+          </label>
+          <span class="transport-sep" aria-hidden="true"></span>
+          <button class="tbtn" id="btnZoomOut" type="button" aria-label="Diminuir zoom">−</button>
+          <button class="tbtn" id="btnZoomReset" type="button" aria-label="Zoom padrão">⌖</button>
+          <button class="tbtn" id="btnZoomIn" type="button" aria-label="Aumentar zoom">+</button>
+          <span class="hint-inline">arraste para mover · roda do mouse para zoom</span>
+        </div>
+
+        <div class="timeline-wrap">
+          <div id="milestoneTrack" class="milestone-track" aria-hidden="true"></div>
+          <label class="sr-only" for="timeline">Linha do tempo de commits</label>
+          <input id="timeline" type="range" min="0" max="0" step="1" value="0">
+          <div class="timeline-scale"><span id="tlStart">—</span><span class="tl-hint">◆ marcos detectados</span><span id="tlEnd">—</span></div>
+        </div>
+
+        <div class="replay-grid">
+          <article class="commit-card" aria-live="polite">
+            <p class="kicker" id="commitKicker">Commit atual</p>
+            <h2 id="commitMessage">—</h2>
+            <p class="commit-meta" id="commitMeta">—</p>
+            <p class="commit-diff" id="commitDiff">—</p>
+            <ul id="commitFiles" class="commit-files"></ul>
+          </article>
+          <div class="panel replay-side">
+            <h2>Ir para um momento</h2>
+            <label for="commitSearch">Buscar por data, autor, hash ou mensagem</label>
+            <input id="commitSearch" type="search" placeholder="ex.: 2023-05, ana, a1b2c3, refactor">
+            <label for="commitJump">Commit</label>
+            <select id="commitJump" size="6"></select>
+            <h2 class="side-h">Trilha sonora procedural</h2>
+            <label for="atmosphereSelect">Atmosfera</label>
+            <select id="atmosphereSelect">
+              <option value="documentary">Documentary</option><option value="futuristic">Futuristic</option>
+              <option value="dramatic">Dramatic</option><option value="minimal">Minimal</option><option value="epic">Epic</option>
+            </select>
+            <div class="field-row field-row-center">
+              <div><label for="volumeRange">Volume</label><input id="volumeRange" type="range" min="0" max="100" value="55"></div>
+              <button class="btn btn-ghost" id="muteBtn" type="button" aria-pressed="false">Silenciar</button>
+            </div>
+            <p class="hint-block">Cada commit soa uma nota da escala da atmosfera; commits grandes e marcos soam mais graves e longos. O som começa ao reproduzir.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ARCHITECTURE ============ -->
+    <section class="page" id="page-architecture" aria-labelledby="archTitle">
+      <header class="page-head"><p class="kicker">05 · Estrutura</p><h1 id="archTitle">Arquitetura</h1>
+      <p class="lede">A planta do edifício em um instante escolhido — e o que mudou entre dois instantes.</p></header>
+      <div class="panel arch-controls">
+        <div class="field-row">
+          <div><label for="archIndex">Índice do commit (0 = primeiro)</label><input id="archIndex" type="number" min="0" step="1" value="0"></div>
+          <div class="align-end"><button class="btn btn-solar" id="archLoadBtn" type="button">Ler arquitetura</button>
+          <button class="btn btn-ghost" id="archUseReplayBtn" type="button">Usar posição do replay</button></div>
+        </div>
+        <p id="archStatus" class="hint-block" aria-live="polite"></p>
+      </div>
+      <div id="archBody"><p class="empty">Selecione um projeto e leia a arquitetura.</p></div>
+
+      <section class="panel" aria-labelledby="compareTitle">
+        <h2 id="compareTitle">Comparar dois momentos</h2>
+        <div class="field-row">
+          <div><label for="compareA">Índice A (antes)</label><input id="compareA" type="number" min="0" step="1" value="0"></div>
+          <div><label for="compareB">Índice B (depois)</label><input id="compareB" type="number" min="0" step="1" value="0"></div>
+          <div class="align-end"><button class="btn btn-solar" id="compareBtn" type="button">Comparar</button></div>
+        </div>
+        <div id="compareBody"><p class="empty">Nenhuma comparação ainda.</p></div>
+      </section>
+    </section>
+
+    <!-- ============ DEVELOPERS ============ -->
+    <section class="page" id="page-developers" aria-labelledby="devTitle">
+      <header class="page-head"><p class="kicker">06 · As mãos</p><h1 id="devTitle">Desenvolvedores</h1>
+      <p class="lede">Quem construiu, quanto construiu e em que ritmo.</p></header>
+      <form id="devFilterForm" class="panel">
+        <div class="field-row field-row-4">
+          <div><label for="devAuthor">Autor</label><input id="devAuthor" type="text" placeholder="nome ou e-mail"></div>
+          <div><label for="devSince">Desde</label><input id="devSince" type="date"></div>
+          <div><label for="devUntil">Até</label><input id="devUntil" type="date"></div>
+          <div><label for="devType">Tipo de commit</label>
+            <select id="devType"><option value="">Todos</option><option value="merge">Merges</option><option value="feature">Funcionalidades</option><option value="fix">Correções</option><option value="refactor">Refatorações</option><option value="docs">Documentação</option><option value="test">Testes</option></select></div>
+        </div>
+        <div class="field-row field-row-center">
+          <label class="check" for="devMerges"><input id="devMerges" type="checkbox"> Incluir merges nas estatísticas</label>
+          <div class="align-end"><button class="btn btn-solar" type="submit">Aplicar filtros</button></div>
+        </div>
+        <p id="devFilterResult" class="hint-block" aria-live="polite"></p>
+      </form>
+      <figure class="chart-frame"><canvas id="devChart" width="1200" height="320" aria-label="Gráfico de commits por mês"></canvas>
+      <figcaption><span class="fig-no">FIG. 02</span> Commits por mês, somando todos os autores.</figcaption></figure>
+      <div id="devBody"><p class="empty">Selecione um projeto para ver os desenvolvedores.</p></div>
+    </section>
+
+    <!-- ============ MILESTONES ============ -->
+    <section class="page" id="page-milestones" aria-labelledby="msTitle">
+      <header class="page-head"><p class="kicker">07 · Pontos de virada</p><h1 id="msTitle">Marcos</h1>
+      <p class="lede">Commits que mudaram a forma do projeto, classificados por impacto estrutural. Clique em um marco para vê-lo no replay.</p></header>
+      <div class="field-row ms-filter">
+        <div><label for="msLevel">Nível mínimo</label>
+          <select id="msLevel"><option value="">Todos os níveis</option><option>Minor</option><option>Structural</option><option>Major</option><option>Architectural</option></select></div>
+      </div>
+      <div id="milestonesBody"><p class="empty">Selecione um projeto para detectar marcos.</p></div>
+    </section>
+
+    <!-- ============ EXPORT ============ -->
+    <section class="page" id="page-export" aria-labelledby="exportTitle">
+      <header class="page-head"><p class="kicker">08 · A sala de projeção</p><h1 id="exportTitle">Estúdio de exportação</h1>
+      <p class="lede">Revele o filme do seu repositório para compartilhar — renderizado no servidor ou gravado aqui mesmo, no navegador.</p></header>
+      <div class="columns columns-wide">
+        <form id="exportForm" class="panel" aria-labelledby="exportFormTitle">
+          <h2 id="exportFormTitle">Renderizar no servidor</h2>
+          <label for="exportTitleInput">Título do filme</label>
+          <input id="exportTitleInput" type="text" placeholder="(nome do projeto)">
+          <div class="field-row field-row-3">
+            <div><label for="exportFormat">Formato</label><select id="exportFormat"><option value="mp4">MP4</option><option value="webm">WebM</option><option value="gif">GIF</option></select></div>
+            <div><label for="exportRatio">Proporção</label><select id="exportRatio"><option value="16:9">16:9 · paisagem</option><option value="9:16">9:16 · vertical</option><option value="1:1">1:1 · quadrado</option></select></div>
+            <div><label for="exportResolution">Resolução</label><select id="exportResolution"><option value="720">720p</option><option value="1080">1080p</option></select></div>
+          </div>
+          <div class="field-row">
+            <div><label for="exportDuration">Duração (segundos)</label><input id="exportDuration" type="number" min="5" max="600" step="1" value="45"></div>
+            <div><label for="exportSpeed">Velocidade</label><input id="exportSpeed" type="number" min="0.1" max="16" step="0.1" value="1"></div>
+          </div>
+          <label class="check" for="exportStats"><input id="exportStats" type="checkbox" checked> Mostrar estatísticas na tela</label>
+          <label class="check" for="exportIntro"><input id="exportIntro" type="checkbox" checked> Cartela de abertura</label>
+          <label class="check" for="exportCredits"><input id="exportCredits" type="checkbox" checked> Créditos finais</label>
+          <button class="btn btn-solar btn-block" type="submit">Renderizar filme</button>
+          <div id="exportJob" hidden aria-live="polite">
+            <div class="progress" role="progressbar" aria-label="Progresso da exportação" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="exportProgress"><i id="exportBar"></i></div>
+            <p id="exportJobMessage" class="job-message"></p>
+          </div>
+        </form>
+
+        <div class="panel" aria-labelledby="browserExportTitle">
+          <h2 id="browserExportTitle">Gravar no navegador (WebM)</h2>
+          <p class="hint-block">Captura o canvas do replay em tempo real com <code>canvas.captureStream</code> + <code>MediaRecorder</code>, sem passar pelo servidor.</p>
+          <p id="browserSupport" class="support-line" aria-live="polite">Detectando suporte…</p>
+          <label for="browserDuration">Duração da gravação (segundos)</label>
+          <input id="browserDuration" type="number" min="3" max="300" step="1" value="20">
+          <button class="btn btn-ghost btn-block" id="browserRecordBtn" type="button">● Gravar replay agora</button>
+          <p id="browserRecordStatus" class="hint-block" aria-live="polite"></p>
+          <div id="browserDownload"></div>
+        </div>
+      </div>
+      <section aria-labelledby="exportsListTitle">
+        <div class="section-head"><h2 id="exportsListTitle">Filmes revelados</h2><button class="btn btn-text" id="refreshExportsBtn" type="button">Atualizar ↻</button></div>
+        <div id="exportsList"><p class="empty">Carregando exportações…</p></div>
+      </section>
+    </section>
+
+    <!-- ============ README ============ -->
+    <section class="page" id="page-readme" aria-labelledby="readmeTitle">
+      <header class="page-head"><p class="kicker">09 · A crônica</p><h1 id="readmeTitle">Gerador de README</h1>
+      <p class="lede">Um README que conta a história do projeto: números, marcos e o caminho percorrido.</p></header>
+      <form id="readmeForm" class="panel">
+        <div class="field-row field-row-center">
+          <div><label for="readmeTitleInput">Título</label><input id="readmeTitleInput" type="text" placeholder="(nome do projeto)"></div>
+          <label class="check" for="readmeStats"><input id="readmeStats" type="checkbox" checked> Incluir estatísticas</label>
+          <label class="check" for="readmeMilestones"><input id="readmeMilestones" type="checkbox" checked> Incluir marcos</label>
+          <div class="align-end"><button class="btn btn-solar" type="submit">Gerar</button></div>
+        </div>
+      </form>
+      <div class="readme-actions">
+        <button class="btn btn-ghost" id="readmeCopyBtn" type="button" disabled>Copiar markdown</button>
+        <button class="btn btn-ghost" id="readmeDownloadBtn" type="button" disabled>Baixar README.md</button>
+        <span id="readmeStatus" class="hint-inline" aria-live="polite"></span>
+      </div>
+      <pre id="readmePreview" class="readme-preview" tabindex="0">Selecione um projeto e clique em Gerar.</pre>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="page" id="page-settings" aria-labelledby="settingsTitle">
+      <header class="page-head"><p class="kicker">10 · Calibragem</p><h1 id="settingsTitle">Configurações</h1>
+      <p class="lede">Ajustes do instrumento, guardados no servidor local.</p></header>
+      <div class="columns columns-wide">
+        <form id="settingsForm" class="panel" aria-labelledby="settingsFormTitle">
+          <h2 id="settingsFormTitle">Acesso e limites</h2>
+          <label for="settingsToken">Token de acesso padrão <span class="hint" id="tokenState"></span></label>
+          <input id="settingsToken" type="password" autocomplete="off" placeholder="••••••••••••">
+          <label for="settingsMaxCommits">Máximo de commits por importação</label>
+          <input id="settingsMaxCommits" type="number" min="1" step="1" placeholder="sem limite">
+          <button class="btn btn-solar btn-block" type="submit">Salvar configurações</button>
+          <button class="btn btn-danger btn-block" id="removeTokenBtn" type="button">Remover token salvo</button>
+          <p id="settingsStatus" class="hint-block" aria-live="polite"></p>
+        </form>
+        <div class="panel" aria-labelledby="instrumentTitle">
+          <h2 id="instrumentTitle">O instrumento</h2>
+          <dl class="spec-list" id="instrumentSpecs"><dt>Estado</dt><dd>consultando…</dd></dl>
+        </div>
+      </div>
+    </section>
+
+    <footer class="colophon">
+      <span>GitTimeMachine</span><span aria-hidden="true">·</span><span>composto em grafite, laranja solar e verde-água</span><span aria-hidden="true">·</span><span id="colophonVersion"></span>
+    </footer>
+  </main>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
