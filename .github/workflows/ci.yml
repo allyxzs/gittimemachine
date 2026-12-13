@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar ffmpeg e Pillow
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg python3-pil
+      - name: Testes
+        run: |
+          chmod +x bin/gittimemachine
+          ./bin/gittimemachine --version
+          python3 -m unittest discover -s tests -v
+      - name: Assets determinísticos
+        run: |
+          python3 tools/make_assets.py
+          git diff --exit-code assets/grafico.svg assets/logo.svg
