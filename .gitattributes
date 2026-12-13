@@ -1,0 +1,4 @@
+*.py linguist-detectable=true linguist-language=Python
+*.js linguist-detectable=true
+*.css linguist-detectable=true
+*.html linguist-detectable=true
