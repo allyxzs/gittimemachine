@@ -1,0 +1,4 @@
+#!/bin/sh
+# GitTimeMachine — sobe o servidor local (127.0.0.1:4500 por padrao).
+DIR=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
+exec python3 "$DIR/src/server.py" "$@"
